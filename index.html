@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PSGC | NetSuite Pre‑Sales Brief Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --psgc-aqua:#60E3D6; --psgc-teal:#0F9993; --psgc-deep:#04445C; --psgc-muted:#5B8163; --psgc-teal-2:#1F8289;
+      --bg:#fff; --ink:#0b1220; --muted:#4b5563; --line:#E5E7EB; --soft:#F9FAFB; --soft2:#F2FBFA;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .container{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+    header{border:1px solid var(--line);border-radius:18px;padding:18px 18px;background:linear-gradient(135deg,rgba(96,227,214,.16),rgba(15,153,147,.06))}
+    h1{margin:0;font-size:20px;font-weight:800;color:var(--psgc-deep)}
+    .sub{margin-top:6px;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:420px 1fr;gap:16px;margin-top:16px}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+    .card{border:1px solid var(--line);border-radius:18px;background:#fff}
+    .card h2{margin:0;padding:14px 14px 0;font-size:14px;color:var(--psgc-deep)}
+    .card .body{padding:14px}
+    label{display:block;font-size:12px;font-weight:700;color:var(--psgc-deep);margin-top:10px}
+    input,textarea,select{width:100%;margin-top:6px;padding:10px 10px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:13px}
+    textarea{min-height:92px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:560px){.row{grid-template-columns:1fr}}
+    .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    button{cursor:pointer;border:1px solid rgba(4,68,92,.18);border-radius:12px;padding:10px 12px;font-weight:800;font-size:12px;letter-spacing:.2px}
+    .primary{background:var(--psgc-deep);color:#fff}
+    .secondary{background:#fff;color:var(--psgc-deep)}
+    .secondary:hover{background:rgba(96,227,214,.14)}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;color:#111827}
+    .pill b{color:var(--psgc-deep)}
+    .topmeta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .hint{color:var(--muted);font-size:12px;line-height:1.45;margin-top:8px}
+    .divider{height:1px;background:var(--line);margin:12px 0}
+    .callout{background:var(--soft2);border-left:4px solid var(--psgc-teal);padding:12px 14px;border-radius:0 14px 14px 0}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:12px}
+    .previewWrap{height:720px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+    iframe{width:100%;height:100%;border:0}
+    footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:right}
+    .small{font-size:11px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PSGC | NetSuite Pre‑Sales Intelligence Brief Builder</h1>
+      <div class="sub">Fill in prospect details → generate a ready-to-use prompt → paste the HTML output → share a view link.</div>
+      <div class="topmeta">
+        <span class="pill">Brand: <b>PS GLOBAL CONSULTING (PSGC)</b></span>
+        <span class="pill">Default logo: <b>NetSuite Main Logo</b></span>
+        <span class="pill">Mode: <b>Offline / GitHub Pages</b></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1) Input (Prospect Requirements)</h2>
+        <div class="body">
+          <div class="row">
+            <div>
+              <label>Prospect name</label>
+              <input id="p_name" placeholder="e.g., Yeakin Plastic Industry (YPI)"/>
+            </div>
+            <div>
+              <label>Website</label>
+              <input id="p_site" placeholder="e.g., https://yeakin.com"/>
+            </div>
+          </div>
+
+          <label>Industry</label>
+          <input id="p_industry" placeholder="e.g., Appliances, Electrical & Electronics Manufacturing (Precision Plastics)"/>
+
+          <label>Regions</label>
+          <input id="p_regions" placeholder="e.g., Singapore, Malaysia, Indonesia, China"/>
+
+          <label>Known details (copy/paste company profile)</label>
+          <textarea id="p_details" placeholder="Paste any confirmed facts (plants, certifications, employees, operations)."></textarea>
+
+          <div class="row">
+            <div>
+              <label>Preferred output file name</label>
+              <input id="p_filename" value="Prospect-Discovery-Preparation.html"/>
+            </div>
+            <div>
+              <label>Content depth</label>
+              <select id="p_depth">
+                <option value="standard" selected>Standard (10–15 min read)</option>
+                <option value="executive">Executive (5–8 min read)</option>
+                <option value="deep">Deep (15–25 min read)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="callout">
+            <b style="color:var(--psgc-deep)">How this works:</b>
+            <div class="hint">
+              <ol style="margin:8px 0 0 18px;padding:0">
+                <li>Click <b>Generate Prompt</b> and copy it into ChatGPT.</li>
+                <li>When ChatGPT returns the HTML, paste it into <b>Prompt Results</b>.</li>
+                <li>Click <b>Create View Link</b> to get a shareable URL that renders the HTML.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="btnrow">
+            <button class="primary" id="gen_prompt" type="button">Generate Prompt</button>
+            <button class="secondary" id="copy_prompt" type="button">Copy Prompt</button>
+            <button class="secondary" id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="hint"><span id="status" aria-live="polite"></span></div>
+
+          <label style="margin-top:14px">Generated Prompt (paste into ChatGPT)</label>
+          <textarea id="prompt_out" class="mono" placeholder="Click “Generate Prompt”…"></textarea>
+          <div class="small">Tip: host this on GitHub Pages so your team can reuse it.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2) Prompt Results (HTML output from ChatGPT)</h2>
+        <div class="body">
+          <label>Paste the full HTML result here</label>
+          <textarea id="html_in" class="mono" placeholder="Paste the FULL HTML that ChatGPT generated…"></textarea>
+
+          <div class="btnrow">
+            <button class="primary" id="render" type="button">Render Preview</button>
+            <button class="secondary" id="create_link" type="button">Create View Link</button>
+            <button class="secondary" id="copy_link" type="button">Copy View Link</button>
+            <button class="secondary" id="download_html" type="button">Download HTML</button>
+          </div>
+
+          <div class="hint">
+            View link (opens <span class="mono">viewer.html</span> with URL payload):
+            <div class="mono" id="view_link" style="word-break:break-all;margin-top:6px"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="previewWrap" aria-label="HTML preview">
+            <iframe id="preview"></iframe>
+          </div>
+
+          <footer>PS Global Consulting • Builder • <span id="ts"></span></footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  $('ts').textContent = new Date().toLocaleString();
+
+  function setStatus(msg){
+    $('status').textContent = msg;
+    setTimeout(()=>{ $('status').textContent=''; }, 2200);
+  }
+
+  function buildPrompt(){
+    const name = $('p_name').value.trim();
+    const site = $('p_site').value.trim();
+    const industry = $('p_industry').value.trim();
+    const regions = $('p_regions').value.trim();
+    const details = $('p_details').value.trim();
+    const filename = $('p_filename').value.trim() || 'Prospect-Discovery-Preparation.html';
+    const depth = $('p_depth').value;
+
+    const depthHint = depth === 'executive'
+      ? 'Keep it tight: prioritize high-signal content and fewer but sharper questions.'
+      : depth === 'deep'
+        ? 'Go deeper: include more specificity, examples, and richer risks/mitigations.'
+        : 'Balanced depth: detailed enough for prep, concise enough for screen share.';
+
+    const prompt =
+`# NETSUITE PRE-SALES INTELLIGENCE BRIEF\n` +
+`# Output: Branded HTML Document (PS Global Consulting / PSGC)\n\n` +
+`Prospect Name: ${name || '[PROSPECT NAME]'}\n` +
+`Prospect Website: ${site || '[WEBSITE]'}\n` +
+`Prospect Industry: ${industry || '[INDUSTRY]'}\n` +
+`Primary Regions: ${regions || '[REGIONS]'}\n\n` +
+`Known Details (confirmed facts):\n${details || '[PASTE COMPANY PROFILE HERE]'}\n\n` +
+`TASK:\nGenerate a comprehensive pre-meeting intelligence brief as a single self-contained HTML file named "${filename}" with embedded CSS and JavaScript.\n\n` +
+`DESIGN SYSTEM:\n- Use PS GLOBAL CONSULTING (PSGC) brand colors & typography (Poppins)\n- Use Oracle NetSuite Main Logo (Stacked – Main) as the primary logo\n- Max content width 900px centered, generous whitespace, print-ready\n- Include interactive: collapsibles, checklist with persistence, copy-to-clipboard, print button\n\n` +
+`CONTENT SECTIONS (in order):\n1) Industry Snapshot\n2) Regional Considerations\n3) Likely IT/ERP Pain Points (table w/ severity badges)\n4) NetSuite Module Recommendations (real module names only; flag uncertainty)\n5) Implementation Risks & Challenges (table + collapsible mitigation)\n6) Competitive Landscape (alternatives, NetSuite advantages, honest gaps)\n7) Discovery Questions Bank (accordion)\n8) Meeting Prep Checklist (interactive)\nFooter w/ PSGC branding bottom-right and timestamp.\n\n` +
+`EXECUTION CONSTRAINTS:\n- Single file only; embed CSS/JS; Google Fonts allowed\n- Accuracy over volume; no generic filler; flag uncertainty\n- Print cleanly to PDF\n\n` +
+`DEPTH GUIDANCE: ${depthHint}\n\n` +
+`Return ONLY the complete HTML file content.`;
+
+    return prompt;
+  }
+
+  $('gen_prompt').addEventListener('click', ()=>{
+    $('prompt_out').value = buildPrompt();
+    setStatus('Prompt generated.');
+  });
+
+  $('copy_prompt').addEventListener('click', async ()=>{
+    const t = $('prompt_out').value.trim();
+    if(!t){ setStatus('Generate the prompt first.'); return; }
+    try{ await navigator.clipboard.writeText(t); setStatus('Prompt copied.'); }
+    catch(e){ setStatus('Copy failed — select and copy manually.'); }
+  });
+
+  $('reset').addEventListener('click', ()=>{
+    ['p_name','p_site','p_industry','p_regions','p_details','prompt_out','html_in'].forEach(id=>$(id).value='');
+    $('p_filename').value='Prospect-Discovery-Preparation.html';
+    $('p_depth').value='standard';
+    $('view_link').textContent='';
+    $('preview').srcdoc='';
+    setStatus('Reset done.');
+  });
+
+  $('render').addEventListener('click', ()=>{
+    const html = $('html_in').value;
+    if(!html.trim()){ setStatus('Paste HTML results first.'); return; }
+    $('preview').srcdoc = html;
+    setStatus('Preview rendered.');
+  });
+
+  function toBase64Url(str){
+    const utf8 = new TextEncoder().encode(str);
+    let bin = '';
+    utf8.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function buildViewLink(){
+    const html = $('html_in').value;
+    if(!html.trim()) return '';
+    const payload = toBase64Url(html);
+    const base = location.href.replace(/index\.html(.*)?$/,'') + 'viewer.html';
+    return base + '#h=' + payload;
+  }
+
+  $('create_link').addEventListener('click', ()=>{
+    const link = buildViewLink();
+    if(!link){ setStatus('Paste HTML results first.'); return; }
+    $('view_link').textContent = link;
+    setStatus('View link created.');
+  });
+
+  $('copy_link').addEventListener('click', async ()=>{
+    const link = $('view_link').textContent.trim();
+    if(!link){ setStatus('Create a view link first.'); return; }
+    try{ await navigator.clipboard.writeText(link); setStatus('View link copied.'); }
+    catch(e){ setStatus('Copy failed — copy manually.'); }
+  });
+
+  $('download_html').addEventListener('click', ()=>{
+    const html = $('html_in').value;
+    if(!html.trim()){ setStatus('Paste HTML results first.'); return; }
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = ($('p_filename').value.trim() || 'Prospect-Discovery-Preparation.html');
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setStatus('Download started.');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PSGC | Brief Viewer</title>
+  <style>
+    html,body{margin:0;height:100%;background:#fff}
+    .bar{position:fixed;top:0;left:0;right:0;padding:10px 12px;background:#0b1220;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:12px;display:flex;gap:10px;align-items:center;z-index:10}
+    .bar button{cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:6px 10px;font-weight:700}
+    iframe{position:absolute;top:40px;left:0;right:0;bottom:0;width:100%;height:calc(100% - 40px);border:0}
+    .msg{padding:70px 18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111827}
+    code{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:2px 6px}
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <b>PSGC Viewer</b>
+    <span style="opacity:.8">•</span>
+    <span id="info" style="opacity:.85">Rendering shared brief…</span>
+    <span style="flex:1"></span>
+    <button id="print" type="button">Print</button>
+    <button id="open" type="button">Open builder</button>
+  </div>
+  <iframe id="frame" title="Brief"></iframe>
+  <div class="msg" id="fallback" style="display:none">
+    No payload found. Open the builder (<code>index.html</code>) and click “Create View Link”.
+  </div>
+
+<script>
+(function(){
+  const frame = document.getElementById('frame');
+  const info = document.getElementById('info');
+  const fallback = document.getElementById('fallback');
+
+  function fromBase64Url(b64url){
+    const b64 = b64url.replace(/-/g,'+').replace(/_/g,'/');
+    const pad = (b64.length % 4) ? '='.repeat(4 - (b64.length % 4)) : '';
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  const hash = location.hash || '';
+  const m = hash.match(/#h=([A-Za-z0-9\-_]+)/);
+  if(!m){
+    info.textContent = 'No payload in URL.';
+    fallback.style.display = 'block';
+    return;
+  }
+
+  try{
+    const html = fromBase64Url(m[1]);
+    frame.srcdoc = html;
+    info.textContent = 'Brief loaded from URL.';
+  }catch(e){
+    info.textContent = 'Failed to decode payload.';
+    fallback.style.display = 'block';
+  }
+
+  document.getElementById('print').addEventListener('click', ()=>{
+    try{ frame.contentWindow.focus(); frame.contentWindow.print(); }
+    catch(e){ window.print(); }
+  });
+
+  document.getElementById('open').addEventListener('click', ()=>{
+    const base = location.href.replace(/viewer\.html(.*)?$/,'') + 'index.html';
+    window.location.href = base;
+  });
+})();
+</script>
+</body>
+</html>
